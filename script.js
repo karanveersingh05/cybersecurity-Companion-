@@ -26,7 +26,7 @@
     });
   }
 
-  // Keep same-page navigation predictable on mobile and desktop.
+  
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
       const id = link.getAttribute("href");
