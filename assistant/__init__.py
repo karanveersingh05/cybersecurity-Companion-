@@ -1,8 +1,4 @@
 """Assistant package initialization"""
+from .rag_assistant import SecurityAssistant
 
-from.rag_assistant import SecurityAssistant 
-
-
-
-__all__ =['SecurityAssistant']
-
+__all__ = ['SecurityAssistant']

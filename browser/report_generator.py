@@ -1,52 +1,52 @@
-import json 
-from datetime import datetime 
-import os 
-import pathlib 
+import json
+from datetime import datetime
+import os
+import pathlib
 
-class ReportGenerator :
+class ReportGenerator:
     """
-    build structured Security Report JSON/HTML payloads based on the 
+    Constructs structured Security Report JSON/HTML payloads based on the 
     amalgamated analysis state of the active Security Engines.
     """
-
-    @staticmethod 
-    def generate_json_report(data :dict )->str :
+    
+    @staticmethod
+    def generate_json_report(data: dict) -> str:
         """Returns JSON serialized report."""
-        output ={
-        "title":"Cybersecurity Companion Website Report",
-        "timestamp":datetime.now().isoformat(),
-        "target":data.get("url","Unknown"),
-        "domain":data.get("domain","Unknown"),
-        "risk_score":data.get("score",0 ),
-        "risk_level":data.get("status","UNKNOWN"),
-        "summary":{
-        "https_status":data.get("https_status","Unknown"),
-        "total_links":data.get("total_links",0 ),
-        "total_scripts":data.get("total_scripts",0 ),
-        "hidden_iframes":data.get("hidden_iframes",0 ),
-        "password_forms":data.get("password_forms",0 ),
-        "external_forms":data.get("external_forms",False ),
-        "executables_linked":data.get("executables_linked",0 ),
-        "crypto_wallets":data.get("crypto_wallets",False ),
-        "typosquatting_risk":data.get("typosquatting_risk",False )
-        },
-        "privacy":{
-        "risk_level":data.get("privacy_level","LOW"),
-        "trackers":data.get("trackers",[])
-        },
-        "findings":data.get("flags",[])
+        output = {
+            "title": "Cybersecurity Companion Website Report",
+            "timestamp": datetime.now().isoformat(),
+            "target": data.get("url", "Unknown"),
+            "domain": data.get("domain", "Unknown"),
+            "risk_score": data.get("score", 0),
+            "risk_level": data.get("status", "UNKNOWN"),
+            "summary": {
+                "https_status": data.get("https_status", "Unknown"),
+                "total_links": data.get("total_links", 0),
+                "total_scripts": data.get("total_scripts", 0),
+                "hidden_iframes": data.get("hidden_iframes", 0),
+                "password_forms": data.get("password_forms", 0),
+                "external_forms": data.get("external_forms", False),
+                "executables_linked": data.get("executables_linked", 0),
+                "crypto_wallets": data.get("crypto_wallets", False),
+                "typosquatting_risk": data.get("typosquatting_risk", False)
+            },
+            "privacy": {
+                "risk_level": data.get("privacy_level", "LOW"),
+                "trackers": data.get("trackers", [])
+            },
+            "findings": data.get("flags", [])
         }
-        return json.dumps(output, indent =4 )
+        return json.dumps(output, indent=4)
 
-    @staticmethod 
-    def generate_html_report(data :dict )->str :
-        """build an elegant static HTML payload for PDF/HTML export consumption."""
-        flags_html ="".join([f"<li>{flag}</li>"for flag in data.get("flags",[])])
-        trackers_html =", ".join(data.get("trackers",[]))or "None detected"
-
-        status =data.get("status","UNKNOWN")
-        bd_col ="#27ae60"if status =="SAFE"else "#f39c12"if status =="SUSPICIOUS"else "#c0392b"
-
+    @staticmethod
+    def generate_html_report(data: dict) -> str:
+        """Constructs an elegant static HTML payload for PDF/HTML export consumption."""
+        flags_html = "".join([f"<li>{flag}</li>" for flag in data.get("flags", [])])
+        trackers_html = ", ".join(data.get("trackers", [])) or "None detected"
+        
+        status = data.get("status", "UNKNOWN")
+        bd_col = "#27ae60" if status == "SAFE" else "#f39c12" if status == "SUSPICIOUS" else "#c0392b"
+        
         return f"""<!DOCTYPE html>
 <html>
 <head>

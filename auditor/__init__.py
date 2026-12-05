@@ -1,8 +1,4 @@
 """Auditor package initialization"""
+from .model_auditor import ModelAuditor
 
-from.model_auditor import ModelAuditor 
-
-
-
-__all__ =['ModelAuditor']
-
+__all__ = ['ModelAuditor']

@@ -1,5 +1,5 @@
 @echo off
-cd /d C:\Users\karan\.gemini\antigravity\scratch\cybersecurity_companion
+cd /d "%~dp0"
 call venv\Scripts\activate
 python main.py
 pause

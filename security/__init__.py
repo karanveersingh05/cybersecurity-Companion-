@@ -1,8 +1,4 @@
 """Security package initialization"""
+from .validator import SecurityValidator
 
-from.validator import SecurityValidator 
-
-
-
-__all__ =['SecurityValidator']
-
+__all__ = ['SecurityValidator']

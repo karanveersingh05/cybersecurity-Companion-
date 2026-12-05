@@ -1,8 +1,4 @@
 """Gamification package initialization"""
+from .quiz_manager import GamificationManager
 
-from.quiz_manager import GamificationManager 
-
-
-
-__all__ =['GamificationManager']
-
+__all__ = ['GamificationManager']
