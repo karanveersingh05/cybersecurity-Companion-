@@ -7,14 +7,32 @@
   <meta name="author" content="Karan Veer Singh Sikarwar">
   <meta name="description" content="Cybersecurity Companion: B.Tech final-year dissertation at Amity University Rajasthan combining a PyQt6 QtWebEngine browser, local Random Forest and Isolation Forest detectors, and a FAISS RAG security assistant.">
   <meta property="og:title" content="Cybersecurity Companion | Karan Veer Singh Sikarwar">
-  <meta property="og:description" content="Privacy-first desktop security platform with local ML detection, QtWebEngine browser controls, and FAISS RAG assistance.">
+  <meta property="og:description" content="Local-first desktop security platform with local ML detection, QtWebEngine browser controls, and FAISS RAG assistance.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://karanveersingh05.github.io/cybersecurity-Companion-/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Cybersecurity Companion | Karan Veer Singh Sikarwar">
+  <meta name="twitter:description" content="Local-first desktop security platform with local ML detection, QtWebEngine browser controls, and FAISS RAG assistance.">
+  <meta name="robots" content="index, follow">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Cybersecurity Companion",
+    "description": "B.Tech final-year dissertation at Amity University Rajasthan combining a PyQt6 QtWebEngine browser, local Random Forest and Isolation Forest detectors, and a FAISS RAG security assistant.",
+    "url": "https://karanveersingh05.github.io/cybersecurity-Companion-/",
+    "codeRepository": "https://github.com/karanveersingh05/cybersecurity-Companion-",
+    "programmingLanguage": "Python",
+    "author": { "@type": "Person", "name": "Karan Veer Singh Sikarwar" }
+  }
+  </script>
   <link rel="canonical" href="https://karanveersingh05.github.io/cybersecurity-Companion-/">
   <title>Cybersecurity Companion | Karan Veer Singh Sikarwar</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to content</a>
   <header class="topbar">
     <div class="section-wrap topbar-inner">
       <a class="brand" href="#top">
@@ -22,21 +40,21 @@
         <small>B.Tech Dissertation · 2025-2026</small>
       </a>
 
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
-        <span></span><span></span>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
 
-      <nav class="nav-links" aria-label="Main navigation">
+      <nav class="nav-links" id="site-nav" aria-label="Main navigation">
         <a href="#platform">Modules</a>
         <a href="#architecture">Architecture</a>
         <a href="#my-role">My Contribution</a>
         <a href="#research">Documentation</a>
-        <a class="nav-cta" href="https://github.com/karanveersingh05/cybersecurity-Companion-" target="_blank" rel="noopener noreferrer">GitHub -&gt;</a>
+        <a class="nav-cta" href="https://github.com/karanveersingh05/cybersecurity-Companion-" target="_blank" rel="noopener noreferrer">GitHub -&gt;<span class="visually-hidden"> (opens in new tab)</span></a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <section class="hero section-wrap">
       <p class="hero-kicker">Amity University Rajasthan · B.Tech CSE Capstone · 5-Person Team</p>
       <h1>Local-first desktop security with PyQt6, scikit-learn, and FAISS.</h1>
@@ -47,8 +65,8 @@
       </p>
 
       <div class="hero-actions">
-        <a class="button button-primary" href="https://github.com/karanveersingh05/cybersecurity-Companion-" target="_blank" rel="noopener noreferrer">View source on GitHub -&gt;</a>
-        <a class="button button-ghost" href="https://github.com/karanveersingh05/cybersecurity-Companion-/blob/main/PROJECT_EXPLAINED.md" target="_blank" rel="noopener noreferrer">Read engineering docs</a>
+        <a class="button button-primary" href="https://github.com/karanveersingh05/cybersecurity-Companion-" target="_blank" rel="noopener noreferrer">View source on GitHub -&gt;<span class="visually-hidden"> (opens in new tab)</span></a>
+        <a class="button button-ghost" href="https://github.com/karanveersingh05/cybersecurity-Companion-/blob/main/PROJECT_EXPLAINED.md" target="_blank" rel="noopener noreferrer">Read engineering docs<span class="visually-hidden"> (opens in new tab)</span></a>
       </div>
 
       <dl class="scope-strip">
@@ -71,8 +89,8 @@
       </dl>
     </section>
 
-    <section class="section section-wrap" id="platform">
-      <h2>Platform modules</h2>
+    <section class="section section-wrap" id="platform" tabindex="-1" aria-labelledby="platform-heading">
+      <h2 id="platform-heading">Platform modules</h2>
       <p class="section-intro">
         Instead of relying on remote scoring endpoints, each module executes locally on the user's
         machine and stores application state in SQLite.
@@ -122,7 +140,7 @@
           <p>
             Embeds user questions with <code>all-MiniLM-L6-v2</code> and retrieves the top three
             matching passages from a local <code>knowledge_base.faiss</code> index to provide
-            grounded security explanations offline.
+            security explanations based on those passages, offline.
           </p>
         </div>
 
@@ -139,8 +157,8 @@
       </div>
     </section>
 
-    <section class="section section-wrap" id="architecture">
-      <h2>Threading &amp; execution model</h2>
+    <section class="section section-wrap" id="architecture" tabindex="-1" aria-labelledby="architecture-heading">
+      <h2 id="architecture-heading">Threading &amp; execution model</h2>
       <p class="section-intro">
         Heavy inference and browser inspection are separated from the PyQt6 main thread so the UI
         stays responsive on modest hardware.
@@ -173,11 +191,11 @@
       </div>
     </section>
 
-    <section class="section section-wrap" id="my-role">
-      <h2>My contribution</h2>
+    <section class="section section-wrap" id="my-role" tabindex="-1" aria-labelledby="my-role-heading">
+      <h2 id="my-role-heading">My contribution</h2>
       <p class="section-intro">
-        Within our five-person B.Tech team at Amity University Rajasthan, my primary ownership
-        covered the local RAG security assistant and the embedded QtWebEngine browser experience.
+        Within our five-person B.Tech team at Amity University Rajasthan, I mainly worked on
+        the local RAG security assistant and the embedded QtWebEngine browser.
       </p>
 
       <div class="spec-grid">
@@ -198,8 +216,8 @@
       </div>
     </section>
 
-    <section class="section section-wrap" id="research">
-      <h2>Dissertation documentation &amp; repository scope</h2>
+    <section class="section section-wrap" id="research" tabindex="-1" aria-labelledby="research-heading">
+      <h2 id="research-heading">Dissertation documentation &amp; repository scope</h2>
       <p class="section-intro">
         The 52-page project dissertation documents four primary validation scenarios: trusted-domain
         navigation (TC-01), phishing URL classification (TC-02), download interception (TC-03),
@@ -211,7 +229,7 @@
         <p>
           The public repository contains the source layout and engineering documentation, while some
           large model artifacts and local environment assets are omitted. Features and test cases
-          described here reflect the academic dissertation rather than a turnkey production endpoint
+          described here reflect the academic dissertation rather than a ready-made production endpoint
           security product.
         </p>
       </div>
@@ -219,15 +237,15 @@
       <div class="doc-links">
         <a href="https://github.com/karanveersingh05/cybersecurity-Companion-/blob/main/PROJECT_EXPLAINED.md" target="_blank" rel="noopener noreferrer">
           <strong>PROJECT_EXPLAINED.md</strong>
-          <span>Architecture &amp; module breakdown</span>
+          <span>Architecture &amp; module breakdown</span><span class="visually-hidden">(opens in new tab)</span>
         </a>
         <a href="https://github.com/karanveersingh05/cybersecurity-Companion-/blob/main/README.md" target="_blank" rel="noopener noreferrer">
           <strong>README.md</strong>
-          <span>Setup notes &amp; repository overview</span>
+          <span>Setup notes &amp; repository overview</span><span class="visually-hidden">(opens in new tab)</span>
         </a>
         <a href="https://github.com/karanveersingh05/cybersecurity-Companion-" target="_blank" rel="noopener noreferrer">
           <strong>Full Repository</strong>
-          <span>Browse Python source &amp; UI modules</span>
+          <span>Browse Python source &amp; UI modules</span><span class="visually-hidden">(opens in new tab)</span>
         </a>
       </div>
     </section>
@@ -241,10 +259,10 @@
     <div class="footer-links">
       <a href="https://karanveersingh05.github.io/links.to.me/">links.to.me</a>
       <a href="https://karanveersingh05.github.io/links.to.me/gitcode/">All builds</a>
-      <a href="https://github.com/karanveersingh05/cybersecurity-Companion-" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/karanveersingh05/cybersecurity-Companion-" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in new tab)</span></a>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
